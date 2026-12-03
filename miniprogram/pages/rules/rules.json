@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "分配规则",
+  "usingComponents": {
+    "liquid-bg": "/components/liquid-bg/index"
+  }
+}

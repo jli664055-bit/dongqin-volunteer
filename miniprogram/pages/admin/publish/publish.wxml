@@ -1,0 +1,69 @@
+<liquid-bg />
+<view class="page page--footer">
+  <view class="glass">
+    <view class="section-title">粘贴群通知，自动填表</view>
+    <view class="t-muted">把群里的通知原文粘贴到这里，自动识别名称、日期、时间、地点、人数、联系人和截止时间</view>
+    <view class="mt16"><textarea class="textarea" value="{{raw}}" bindinput="onRaw" placeholder="粘贴通知原文（选填）" placeholder-class="placeholder" maxlength="2000" /></view>
+    <view class="btn {{raw ? 'btn-primary' : 'btn-disabled'}} mt16" bindtap="recognize">识别并填入</view>
+  </view>
+
+  <view class="glass">
+    <view class="section-title">基本信息</view>
+    <view class="field"><text class="field-label">活动名称</text><input value="{{form.title}}" data-k="title" bindinput="onField" placeholder="必填" placeholder-class="placeholder" /></view>
+    <view class="field"><text class="field-label">类别</text>
+      <picker range="{{cats}}" range-key="name" value="{{catIdx}}" bindchange="onCat"><view>{{cats[catIdx].name}} ›</view></picker>
+    </view>
+    <view class="field"><text class="field-label">发布单位</text><input value="{{form.org}}" data-k="org" bindinput="onField" placeholder="如：校团委" placeholder-class="placeholder" /></view>
+    <view class="field"><text class="field-label">信息来源</text><input value="{{form.source}}" data-k="source" bindinput="onField" placeholder="原通知所在的群 / 公众号" placeholder-class="placeholder" /></view>
+    <view class="field"><text class="field-label">地点</text><input value="{{form.location}}" data-k="location" bindinput="onField" placeholder="必填" placeholder-class="placeholder" /></view>
+    <view class="field"><text class="field-label">校外活动</text><switch checked="{{form.offCampus}}" color="#2563EB" bindchange="onSwitch" /></view>
+    <view class="field"><text class="field-label">联系人</text><input value="{{form.contact}}" data-k="contact" bindinput="onField" placeholder="选填" placeholder-class="placeholder" /></view>
+    <view class="mt16"><textarea class="textarea" value="{{form.description}}" data-k="description" bindinput="onField" placeholder="活动说明（可直接粘贴群通知原文）" placeholder-class="placeholder" maxlength="1000" /></view>
+  </view>
+
+  <view class="glass">
+    <view class="section-title">意向截止</view>
+    <view class="row">
+      <picker mode="date" value="{{deadlineDate}}" data-k="deadlineDate" bindchange="onDeadline"><view class="chip">{{deadlineDate}}</view></picker>
+      <picker mode="time" value="{{deadlineTime}}" data-k="deadlineTime" bindchange="onDeadline"><view class="chip">{{deadlineTime}}</view></picker>
+    </view>
+  </view>
+
+  <view class="glass">
+    <view class="between"><view class="section-title" style="margin: 0;">班次</view><view class="btn btn-sm btn-ghost" bindtap="addShift">+ 添加班次</view></view>
+    <view wx:for="{{shifts}}" wx:key="index" class="well mt16">
+      <view class="between">
+        <input class="t-bold flex1" value="{{item.name}}" data-i="{{index}}" data-k="name" bindinput="onShift" />
+        <text wx:if="{{shifts.length > 1}}" class="t-danger" data-i="{{index}}" bindtap="delShift">删除</text>
+      </view>
+      <view class="row wrap mt16">
+        <picker mode="date" value="{{item.date}}" data-i="{{index}}" data-k="date" bindchange="onShift"><view class="chip">{{item.date}}</view></picker>
+        <picker mode="time" value="{{item.startT}}" data-i="{{index}}" data-k="startT" bindchange="onShift"><view class="chip">{{item.startT}}</view></picker>
+        <text class="t-muted" style="margin: 0 14rpx 14rpx 0;">至</text>
+        <picker mode="time" value="{{item.endT}}" data-i="{{index}}" data-k="endT" bindchange="onShift"><view class="chip">{{item.endT}}</view></picker>
+      </view>
+      <view class="row"><text class="t-sub">需到岗人数</text><input class="input ml16" style="width: 160rpx;" type="number" value="{{item.capacity}}" data-i="{{index}}" data-k="capacity" bindinput="onShift" /></view>
+    </view>
+  </view>
+
+  <view class="glass">
+    <view class="section-title">排班与物资</view>
+    <view class="field"><text class="field-label">每人最多班次</text><input type="number" value="{{form.maxShiftsPerPerson}}" data-k="maxShiftsPerPerson" bindinput="onField" /></view>
+    <view class="field"><text class="field-label">爽约冗余 %</text><input type="digit" value="{{form.overbookRate}}" data-k="overbookRate" bindinput="onField" placeholder="多录取的比例，可用智能建议" placeholder-class="placeholder" /></view>
+    <view class="field"><text class="field-label">工具名称</text><input value="{{form.toolName}}" data-k="toolName" bindinput="onField" placeholder="如：铁锹、毛刷（选填）" placeholder-class="placeholder" /></view>
+    <view class="field"><text class="field-label">每人工具数</text><input type="digit" value="{{form.toolPerPerson}}" data-k="toolPerPerson" bindinput="onField" /></view>
+    <view class="btn btn-ghost mt16" bindtap="predict">智能建议：预测报名人数与备货</view>
+
+    <view wx:if="{{advice}}" class="well mt16">
+      <view class="stat-grid">
+        <view class="stat"><view class="stat-num">{{advice.predicted}}</view><view class="t-muted">预计意向</view></view>
+        <view class="stat"><view class="stat-num">{{advice.admit}}</view><view class="t-muted">建议录取</view></view>
+        <view class="stat"><view class="stat-num">{{advice.tools}}</view><view class="t-muted">建议备{{form.toolName || '工具'}}</view></view>
+      </view>
+      <view class="t-sub mt16" style="font-size: 26rpx;">需到岗 {{advice.need}} 人，历史到岗率 {{advice.attendance}}，建议多录取 {{advice.overbook}} 作为爽约冗余。{{advice.text}}。</view>
+      <view class="t-muted mt8">模型：多元线性回归（R² = {{advice.r2}}），数据来自历史活动台账</view>
+      <view class="btn btn-sm btn-primary mt16" bindtap="applyAdvice">采用冗余比例</view>
+    </view>
+  </view>
+</view>
+<view class="footer"><view class="btn btn-primary" bindtap="submit">发布活动</view></view>

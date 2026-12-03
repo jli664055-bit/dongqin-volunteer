@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "分配与签到",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "liquid-bg": "/components/liquid-bg/index"
+  }
+}

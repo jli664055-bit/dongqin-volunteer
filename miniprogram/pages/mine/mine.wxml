@@ -1,0 +1,68 @@
+<liquid-bg />
+<view class="page" wx:if="{{!me}}"><view class="sk sk--tall"></view><view class="sk"></view><view class="sk"></view></view>
+<view class="page" wx:if="{{me}}">
+  <view class="glass glass--tint">
+    <view class="between">
+      <view>
+        <view class="h1">{{me.user.name || '未填写姓名'}}</view>
+        <view class="t-muted mt8">{{me.user.college || '请完善学院信息'}}{{me.isAdmin ? ' · 管理员' : ''}}</view>
+      </view>
+    </view>
+    <view class="stat-grid mt24">
+      <view class="stat"><view class="stat-num">{{me.stats.hours}}</view><view class="t-muted">累计时长(h)</view></view>
+      <view class="stat"><view class="stat-num">{{me.stats.attendedCount}}</view><view class="t-muted">到岗次数</view></view>
+      <view class="stat"><view class="stat-num">{{me.reliabilityText}}</view><view class="t-muted">履约信用</view></view>
+    </view>
+  </view>
+
+  <view class="glass">
+    <view class="section-title">基本信息</view>
+    <view class="field"><text class="field-label">姓名</text><input value="{{form.name}}" data-k="name" bindinput="onField" placeholder="分配名单中显示" placeholder-class="placeholder" /></view>
+    <view class="field"><text class="field-label">学院</text><input value="{{form.college}}" data-k="college" bindinput="onField" placeholder="如：管理学院" placeholder-class="placeholder" /></view>
+    <view class="field"><text class="field-label">学号</text><input value="{{form.studentNo}}" data-k="studentNo" bindinput="onField" placeholder="选填，用于时长认定" placeholder-class="placeholder" /></view>
+    <view wx:if="{{dirty}}" class="btn btn-primary mt16" bindtap="saveProfile">保存信息</view>
+  </view>
+
+  <view class="glass">
+    <view class="section-title">订阅分类</view>
+    <view class="t-muted">在活动广场点"只看订阅"，只显示这些分类</view>
+    <view class="row wrap mt16">
+      <view wx:for="{{cats}}" wx:key="key" class="chip {{subsOn[item.key] ? 'chip--on' : ''}}" data-k="{{item.key}}" bindtap="toggleSub">{{item.name}}</view>
+    </view>
+  </view>
+
+  <view class="glass">
+    <view class="between">
+      <view class="section-title" style="margin: 0;">时长台账</view>
+      <view class="btn btn-sm btn-ghost" bindtap="exportLedger">导出</view>
+    </view>
+    <view class="t-muted mt8">本系统记录 {{rec.totalHours}} h<text wx:if="{{rec.baseHours}}"> + 往期导入 {{rec.baseHours}} h</text></view>
+    <view wx:for="{{rec.ledger}}" wx:key="id" class="well mt16">
+      <view class="between"><text class="t-bold flex1 ellipsis">{{item.title}}</text><text class="t-primary">+{{item.hours}}h</text></view>
+      <view wx:if="{{item.manual}}" class="tag tag--warn mt8">负责人确认时长</view>
+      <view class="t-muted mt8">{{item.timeText}} · 签到 {{item.inAt}} 签退 {{item.outAt}}</view>
+      <view wx:if="{{item.photos.length}}" class="row mt8">
+        <image wx:for="{{item.photos}}" wx:for-item="p" wx:key="*this" src="{{p}}" class="thumb" mode="aspectFill" data-url="{{p}}" data-urls="{{item.photos}}" bindtap="previewPhoto" />
+      </view>
+    </view>
+    <view wx:if="{{!rec.ledger.length}}" class="t-muted mt16">完成签到签退后会自动记录在这里</view>
+  </view>
+
+  <view class="glass">
+    <view class="between field" data-url="/pages/busy/busy" bindtap="go"><text>我的课表</text><text class="t-muted">已标记 {{busyCount}} 个时段 ›</text></view>
+    <view class="between field" data-url="/pages/rules/rules" bindtap="go"><text>分配规则说明</text><text class="t-muted">›</text></view>
+    <view wx:if="{{me.isAdmin}}" class="between field" data-url="/pages/admin/manage/manage" bindtap="go"><text class="t-primary">管理后台</text><text class="t-muted">发布 · 分配 · 看板 ›</text></view>
+  </view>
+
+  <view wx:if="{{isLocal && demo}}" class="glass">
+    <view class="section-title">演示工具（仅本地模式）</view>
+    <picker range="{{demo.users}}" range-key="name" bindchange="switchUser">
+      <view class="between field"><text>切换演示身份</text><text class="t-muted">当前：{{me.user.name}} ›</text></view>
+    </picker>
+    <view class="between field" bindtap="resetDemo"><text class="t-danger">重置演示数据</text><text class="t-muted">›</text></view>
+  </view>
+  <view class="sign">
+    <image src="/images/neu-emblem.png" mode="aspectFit" />
+    <view class="t-muted">东北大学秦皇岛分校 · 管理学院劳动实践小组</view>
+  </view>
+</view>

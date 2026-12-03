@@ -1,0 +1,9 @@
+{
+  "name": "dongqin-volunteer",
+  "private": true,
+  "description": "东秦志愿通：东北大学秦皇岛分校志愿活动聚合与智能分配小程序",
+  "scripts": {
+    "sync": "node scripts/sync-shared.js",
+    "test": "node --test tests/*.test.js"
+  }
+}

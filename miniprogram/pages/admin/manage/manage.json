@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "管理后台",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "liquid-bg": "/components/liquid-bg/index"
+  }
+}

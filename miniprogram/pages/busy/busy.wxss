@@ -1,0 +1,6 @@
+.grid { display: grid; grid-template-columns: 110rpx repeat(7, 1fr); gap: 8rpx; }
+.cell { height: 72rpx; display: flex; align-items: center; justify-content: center; border-radius: 12rpx; font-size: 22rpx; }
+.head { color: var(--sub); font-weight: 600; }
+.side { font-size: 20rpx; }
+.slot { background: var(--well); box-shadow: var(--well-shadow); transition: all 0.15s var(--ease-out); }
+.slot--on { background: var(--gradient); color: #fff; font-weight: 700; box-shadow: 0 6rpx 14rpx -6rpx rgba(37, 99, 235, 0.6); }

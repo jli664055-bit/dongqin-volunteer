@@ -1,0 +1,24 @@
+<liquid-bg />
+<view class="page page--footer">
+  <view class="glass">
+    <view class="section-title">点选有课的时段</view>
+    <view class="t-muted">分配时用于判断班次和课表是否冲突。只按周循环，不会公开给其他同学。</view>
+  </view>
+  <view class="glass">
+    <view class="grid">
+      <view class="cell head"></view>
+      <view wx:for="{{weekdays}}" wx:key="*this" class="cell head">{{item}}</view>
+      <block wx:for="{{blocks}}" wx:for-item="b" wx:for-index="bi" wx:key="*this">
+        <view class="cell head side">{{b}}</view>
+        <view wx:for="{{weekdays}}" wx:for-index="wi" wx:key="*this" class="cell slot {{on[wi + '-' + bi] ? 'slot--on' : ''}}" data-k="{{wi}}-{{bi}}" bindtap="toggle">{{on[wi + '-' + bi] ? '课' : ''}}</view>
+      </block>
+    </view>
+    <view class="t-muted mt16">已标记 {{count}} 个时段</view>
+  </view>
+</view>
+<view class="footer">
+  <view class="btn-row">
+    <view class="btn btn-ghost" bindtap="clear">清空</view>
+    <view class="btn btn-primary" bindtap="save">保存课表</view>
+  </view>
+</view>

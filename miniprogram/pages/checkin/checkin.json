@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "签到签退",
+  "usingComponents": {
+    "liquid-bg": "/components/liquid-bg/index"
+  }
+}

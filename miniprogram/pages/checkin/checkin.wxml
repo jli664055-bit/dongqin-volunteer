@@ -1,0 +1,38 @@
+<liquid-bg theme="warm" />
+<view class="page" wx:if="{{d}}">
+  <view class="glass glass--tint">
+    <view class="h2">{{d.title}}</view>
+    <view class="t-muted mt8">{{d.shiftName}} · {{d.timeText}}</view>
+    <view class="t-muted">{{d.location}}</view>
+  </view>
+
+  <view wx:if="{{d.checkin && d.checkin.outAt}}" class="glass t-center">
+    <view class="h1 t-success">已完成</view>
+    <view class="t-sub mt16">本次计入志愿时长 {{d.checkin.hours}} 小时，已自动写入你的时长台账</view>
+  </view>
+
+  <block wx:else>
+    <view wx:if="{{!d.checkin || !d.checkin.inAt}}" class="glass">
+      <view class="section-title">① 输入签到码</view>
+      <view class="t-muted">扫负责人屏幕上的二维码，或输入 6 位数字。签到码每分钟更换，转发无效。</view>
+      <view class="row mt16">
+        <input class="input flex1 code" type="number" maxlength="6" placeholder="6 位数字" placeholder-class="placeholder" value="{{code}}" bindinput="onCode" />
+        <view class="btn btn-sm btn-primary ml16" bindtap="scan">扫码</view>
+      </view>
+      <view wx:if="{{isLocal}}" class="link mt16" style="font-size: 24rpx;" bindtap="demoCode">演示模式：填入当前有效的签到码</view>
+    </view>
+    <view wx:else class="glass">
+      <view class="section-title">已签到</view>
+      <view class="t-sub">服务结束后拍照签退，系统按班次时间自动计算时长</view>
+    </view>
+
+    <view class="glass">
+      <view class="section-title">{{d.checkin && d.checkin.inAt ? '① 拍摄结束照片' : '② 拍摄现场照片'}}</view>
+      <view class="t-muted">照片会存进过程台账，结课报告可以直接使用</view>
+      <view wx:if="{{photo}}" class="mt16"><image class="photo" src="{{photo}}" mode="aspectFill" bindtap="preview" /></view>
+      <view class="btn btn-ghost mt16" bindtap="takePhoto">{{photo ? '重新拍摄' : '拍照 / 选择照片'}}</view>
+    </view>
+
+    <view class="btn btn-accent" bindtap="submit">{{d.checkin && d.checkin.inAt ? '确认签退' : '确认签到'}}</view>
+  </block>
+</view>

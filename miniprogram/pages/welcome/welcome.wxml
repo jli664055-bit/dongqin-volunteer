@@ -1,0 +1,27 @@
+<liquid-bg />
+<view class="page">
+  <view class="glass glass--tint">
+    <view class="row">
+      <view class="emblem"><image src="/images/neu-emblem.png" mode="aspectFit" /></view>
+      <view class="ml16">
+        <view class="h1">欢迎来到东秦志愿通</view>
+        <view class="t-muted">两步完成设置，之后报名只需点选班次</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="glass">
+    <view class="section-title">第 1 步 · 你是谁</view>
+    <view class="t-muted">姓名会显示在分配名单和时长台账里</view>
+    <view class="field mt16"><text class="field-label">姓名</text><input value="{{name}}" data-k="name" bindinput="onField" placeholder="必填" placeholder-class="placeholder" /></view>
+    <view class="field"><text class="field-label">学院</text><input value="{{college}}" data-k="college" bindinput="onField" placeholder="如：管理学院" placeholder-class="placeholder" /></view>
+  </view>
+
+  <view class="glass">
+    <view class="section-title">第 2 步 · 标记有课的时段</view>
+    <view class="t-sub" style="font-size: 26rpx;">系统据此判断班次是否和课表冲突，并在活动列表里直接标出"课表不冲突"的活动。课表不会公开给其他同学。</view>
+  </view>
+
+  <view class="btn btn-primary" bindtap="next">保存，去填课表</view>
+  <view class="t-center mt24"><text class="t-muted" bindtap="skip">先逛逛，稍后再填</text></view>
+</view>

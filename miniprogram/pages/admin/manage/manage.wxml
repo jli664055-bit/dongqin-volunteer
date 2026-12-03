@@ -1,0 +1,28 @@
+<liquid-bg />
+<view class="page">
+  <view class="glass glass--tint">
+    <view class="h2">管理后台</view>
+    <view class="t-muted mt8">把各群的志愿通知录入到这里，截止后一键分配、生成签到码、查看数据</view>
+    <view class="btn-row mt24">
+      <view class="btn btn-ghost" data-url="/pages/admin/publish/publish" bindtap="go">录入活动</view>
+      <view class="btn btn-ghost" data-url="/pages/admin/dashboard/dashboard" bindtap="go">数据看板</view>
+    </view>
+    <view class="btn btn-ghost mt16" data-url="/pages/rules/rules" bindtap="go">调整分配规则（AHP）</view>
+  </view>
+
+  <view wx:for="{{list}}" wx:key="_id" class="glass glass--tap stagger-{{index < 5 ? index + 1 : 5}}" data-id="{{item._id}}" bindtap="open">
+    <view class="between">
+      <view class="row"><view class="tag tag--{{item.status.key}}">{{item.status.text}}</view><view class="tag tag--plain">{{item.categoryName}}</view></view>
+      <text class="t-muted">›</text>
+    </view>
+    <view class="h2 mt16">{{item.title}}</view>
+    <view class="t-muted mt8">{{item.timeText}}</view>
+    <view class="stat-grid mt16">
+      <view class="stat"><view class="stat-num">{{item.applicants}}</view><view class="t-muted">意向</view></view>
+      <view class="stat"><view class="stat-num">{{item.assigned}}/{{item.capacity}}</view><view class="t-muted">已分配/名额</view></view>
+      <view class="stat"><view class="stat-num">{{item.checked}}</view><view class="t-muted">已签到</view></view>
+    </view>
+  </view>
+  <block wx:if="{{!loaded}}"><view class="sk"></view><view class="sk"></view></block>
+  <view wx:if="{{loaded && !list.length}}" class="empty">还没有活动，点上方"录入活动"</view>
+</view>

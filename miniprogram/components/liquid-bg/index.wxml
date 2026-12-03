@@ -1,0 +1,5 @@
+<view class="bg bg--{{theme}}">
+  <view class="blob blob-a"></view>
+  <view class="blob blob-b"></view>
+  <view class="blob blob-c"></view>
+</view>

@@ -1,0 +1,51 @@
+<liquid-bg theme="mint" />
+<view class="page {{isAdmin ? 'page--footer' : ''}}" wx:if="{{result}}">
+  <view class="glass glass--tint">
+    <view class="h2">为什么不用"抢名额"？</view>
+    <view class="t-muted mt8">抢名额只比网速和手速，容易让同几个人包揽机会。我们改成"先填意向、截止后统一分配"：截止前提交的意向一律平等，分配结果可解释、可复核。</view>
+  </view>
+
+  <view class="glass">
+    <view class="section-title">第一步 · AHP 确定指标权重</view>
+    <view wx:for="{{result.criteria}}" wx:key="name" class="mt16">
+      <view class="between"><text class="t-bold">{{item.name}}</text><text class="t-primary">{{item.w}}</text></view>
+      <view class="bar-bg mt8"><view class="bar" style="width: {{item.width}}%;"></view></view>
+      <view class="t-muted mt8">{{item.desc}}</view>
+    </view>
+    <view class="well mt24 small">
+      <view>λmax = {{result.lambda}}，CI = {{result.CI}}，CR = {{result.CR}}</view>
+      <view class="{{result.consistent ? 't-success' : 't-danger'}} t-bold mt8">{{result.consistent ? 'CR < 0.1，通过一致性检验' : 'CR ≥ 0.1，判断矩阵不一致，请调整'}}</view>
+    </view>
+  </view>
+
+  <view class="glass">
+    <view class="section-title">判断矩阵（两两比较）</view>
+    <view class="t-muted">数值表示"左边相对右边的重要程度"，1 为同等重要，9 为极端重要，1/9 反之。{{isAdmin ? '点击数值即可调整。' : ''}}</view>
+    <view wx:for="{{pairs}}" wx:key="a" class="between field">
+      <text class="flex1">{{item.a}} vs {{item.b}}</text>
+      <picker wx:if="{{isAdmin}}" range="{{labels}}" value="{{item.idx}}" data-k="{{index}}" bindchange="onPick" style="flex: none;">
+        <view class="chip chip--on" style="margin: 0;">{{labels[item.idx]}}</view>
+      </picker>
+      <view wx:else class="chip" style="margin: 0;">{{labels[item.idx]}}</view>
+    </view>
+  </view>
+
+  <view class="glass">
+    <view class="section-title">第二步 · 计算综合得分</view>
+    <view class="t-sub small">综合得分 = Σ 权重 × 指标得分。意向顺序得分为 {{prefText}}；班次时间与课表重合，空闲比例低于 {{minCov}} 的视为不可行。</view>
+    <view class="section-title mt32">第三步 · 求解最优分配</view>
+    <view class="t-sub small">建立 0-1 整数规划：决策变量 x(i,j) 表示同学 i 是否分到班次 j，约束为每个班次不超过名额、每人不超过可参加班次数。目标是先保证名额尽量填满，再让总得分最大。这个问题的约束矩阵是全单模的，所以用最小费用流算法可以精确求出整数最优解，不是近似解。</view>
+    <view class="section-title mt32">第四步 · 同分抽签</view>
+    <view class="t-sub small">得分完全相同时不看谁先提交，而是比抽签号，号大的优先。抽签号由"活动编号 + 意向截止时间"和同学编号按固定公式算出（0~999），结果固定、任何人都能复算，负责人也无法干预。</view>
+    <view class="section-title mt32">第五步 · 候补与递补</view>
+    <view class="t-sub small">没分到班次的同学按得分排成候补名单，并能看到自己的得分和入选分数线。有人退出时，系统从候补中选出这个班次得分最高、且时间可行的同学自动递补。</view>
+    <view class="section-title mt32">关于退出与履约信用</view>
+    <view class="t-sub small">距班次开始 24 小时以上退出，不影响信用。不足 24 小时退出或分到后没有到岗，计一次爽约。履约信用 = 到岗次数 ÷ 应到次数（做了平滑处理，新同学默认 0.8）。</view>
+  </view>
+</view>
+<view class="footer" wx:if="{{isAdmin}}">
+  <view class="btn-row">
+    <view class="btn btn-ghost" bindtap="reset">恢复默认</view>
+    <view class="btn {{result.consistent ? 'btn-primary' : 'btn-disabled'}}" bindtap="save">保存规则</view>
+  </view>
+</view>

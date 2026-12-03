@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "欢迎使用",
+  "usingComponents": {
+    "liquid-bg": "/components/liquid-bg/index"
+  }
+}

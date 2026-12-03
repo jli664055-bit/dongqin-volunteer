@@ -1,0 +1,28 @@
+.bg {
+  position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 0;
+  overflow: hidden; pointer-events: none;
+  background: linear-gradient(180deg, #E6EEFB 0%, #F1F4FA 40%, #F4F6FB 100%);
+}
+.blob { position: absolute; border-radius: 50%; will-change: transform; }
+.blob-a {
+  width: 720rpx; height: 720rpx; left: -220rpx; top: -260rpx;
+  background: radial-gradient(closest-side, rgba(37, 99, 235, 0.32), rgba(37, 99, 235, 0));
+  animation: drift-a 18s ease-in-out infinite alternate;
+}
+.blob-b {
+  width: 600rpx; height: 600rpx; right: -200rpx; top: 80rpx;
+  background: radial-gradient(closest-side, rgba(239, 68, 68, 0.20), rgba(239, 68, 68, 0));
+  animation: drift-b 22s ease-in-out infinite alternate;
+}
+.blob-c {
+  width: 680rpx; height: 680rpx; left: 60rpx; bottom: -280rpx;
+  background: radial-gradient(closest-side, rgba(14, 165, 233, 0.22), rgba(14, 165, 233, 0));
+  animation: drift-c 26s ease-in-out infinite alternate;
+}
+.bg--warm .blob-a { background: radial-gradient(closest-side, rgba(239, 68, 68, 0.26), rgba(239, 68, 68, 0)); }
+.bg--warm .blob-b { background: radial-gradient(closest-side, rgba(245, 158, 11, 0.22), rgba(245, 158, 11, 0)); }
+.bg--mint .blob-a { background: radial-gradient(closest-side, rgba(16, 185, 129, 0.26), rgba(16, 185, 129, 0)); }
+.bg--mint .blob-b { background: radial-gradient(closest-side, rgba(37, 99, 235, 0.20), rgba(37, 99, 235, 0)); }
+@keyframes drift-a { from { transform: translate(0, 0) scale(1); } to { transform: translate(120rpx, 80rpx) scale(1.12); } }
+@keyframes drift-b { from { transform: translate(0, 0) scale(1); } to { transform: translate(-140rpx, 120rpx) scale(0.92); } }
+@keyframes drift-c { from { transform: translate(0, 0) scale(1); } to { transform: translate(100rpx, -120rpx) scale(1.08); } }

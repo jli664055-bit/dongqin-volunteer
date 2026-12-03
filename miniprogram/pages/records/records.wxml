@@ -1,0 +1,40 @@
+<liquid-bg />
+<view class="page">
+  <view class="seg">
+    <view wx:for="{{tabs}}" wx:key="key" class="seg-item {{tab === item.key ? 'seg-item--on' : ''}}" data-key="{{item.key}}" bindtap="onTab">{{item.name}}</view>
+  </view>
+
+  <view wx:for="{{list}}" wx:key="_id" class="glass mt24 stagger-{{index < 5 ? index + 1 : 5}}">
+    <view class="between" data-id="{{item._id}}" bindtap="open">
+      <view class="flex1">
+        <view class="row"><view class="tag tag--{{item.status.key}}">{{item.status.text}}</view><view class="tag tag--plain">{{item.categoryName}}</view></view>
+        <view class="h2 mt16">{{item.title}}</view>
+        <view class="t-muted mt8">我的志愿：{{item.prefs}}</view>
+      </view>
+      <text class="t-muted">›</text>
+    </view>
+
+    <view wx:if="{{item.status.key === 'open'}}" class="well mt16 t-sub" style="font-size: 26rpx;">意向征集中，截止 {{item.deadlineText}} 后统一分配</view>
+    <view wx:elif="{{item.status.key === 'pending'}}" class="well mt16 t-sub" style="font-size: 26rpx;">已截止，等待负责人发布分配结果</view>
+    <view wx:elif="{{item.waitlistPos}}" class="well mt16 t-sub" style="font-size: 26rpx;">未分到班次，候补第 {{item.waitlistPos}} 位</view>
+    <view wx:elif="{{!item.assignments.length}}" class="well mt16 t-muted">本次未分配到班次</view>
+
+    <view wx:for="{{item.assignments}}" wx:for-item="a" wx:key="_id" class="well mt16">
+      <view class="between">
+        <view class="flex1">
+          <view class="t-bold">{{a.shiftName}} <text wx:if="{{a.status === 'cancelled'}}" class="t-danger">（已退出{{a.late ? '，计一次爽约' : ''}}）</text><text wx:if="{{a.fromWaitlist}}" class="t-primary">（候补递补）</text></view>
+          <view class="t-sub mt8" style="font-size: 26rpx;">{{a.timeText}}</view>
+          <view wx:if="{{a.checkin}}" class="t-muted mt8">签到 {{a.checkin.inAt || '-'}} · 签退 {{a.checkin.outAt || '-'}}<text wx:if="{{a.checkin.outAt}}"> · 计 {{a.checkin.hours}} 小时{{a.checkin.manual ? '（负责人确认）' : ''}}</text></view>
+        </view>
+        <view wx:if="{{a.canCheckin}}" class="btn btn-sm btn-accent" data-id="{{a._id}}" catchtap="checkin">签到</view>
+        <view wx:elif="{{a.canCheckout}}" class="btn btn-sm btn-primary" data-id="{{a._id}}" catchtap="checkin">签退</view>
+      </view>
+    </view>
+  </view>
+
+  <block wx:if="{{!loaded}}"><view class="sk mt24"></view><view class="sk"></view></block>
+  <view wx:if="{{loaded && !list.length}}" class="empty">
+    <view>暂无记录</view>
+    <view class="btn btn-ghost btn-sm mt24" bindtap="goHome">去活动广场看看</view>
+  </view>
+</view>

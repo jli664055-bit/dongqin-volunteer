@@ -1,0 +1,40 @@
+<liquid-bg theme="mint" />
+<view class="page" wx:if="{{d}}">
+  <view class="glass glass--tint">
+    <view class="h2">运行数据</view>
+    <view class="t-muted mt8">推广成效直接看这里，可截图写进结课报告</view>
+    <view class="stat-grid mt16">
+      <view class="stat"><view class="stat-num">{{d.totals.users}}</view><view class="t-muted">用户数</view></view>
+      <view class="stat"><view class="stat-num">{{d.totals.activities}}</view><view class="t-muted">汇总活动</view></view>
+      <view class="stat"><view class="stat-num">{{d.totals.intents}}</view><view class="t-muted">意向人次</view></view>
+      <view class="stat"><view class="stat-num">{{d.totals.assigned}}</view><view class="t-muted">分配人次</view></view>
+      <view class="stat"><view class="stat-num">{{d.t.first}}</view><view class="t-muted">首选满足率</view></view>
+      <view class="stat"><view class="stat-num">{{d.t.checkin}}</view><view class="t-muted">到岗签到率</view></view>
+    </view>
+    <view class="t-muted mt8">系统累计记录志愿时长 {{d.totals.hours}} 小时</view>
+  </view>
+
+  <view class="glass">
+    <view class="section-title">活动类别分布</view>
+    <view wx:for="{{d.categories}}" wx:key="key" class="mt16">
+      <view class="between"><text>{{item.name}}</text><text class="t-muted">{{item.count}}</text></view>
+      <view class="bar-bg mt8"><view class="bar" style="width: {{item.pct}}%;"></view></view>
+    </view>
+  </view>
+
+  <view class="glass" wx:if="{{d.model}}">
+    <view class="section-title">报名人数预测模型</view>
+    <view class="t-sub" style="font-size: 26rpx;">多元线性回归（岭回归），样本 {{d.model.n}} 条，R² = {{d.model.r2Text}}，RMSE = {{d.model.rmseText}} 人。历史到岗率 {{d.t.attendance}}，用于计算爽约冗余。</view>
+    <view wx:for="{{d.model.coef}}" wx:key="name" class="between field">
+      <text>{{item.name}}</text><text class="{{item.value >= 0 ? 't-success' : 't-danger'}} t-bold">{{item.text}}</text>
+    </view>
+    <view class="section-title mt32">实际 vs 拟合（最近 10 条）</view>
+    <view class="row mt8"><view class="legend bar"></view><text class="t-muted ml8">实际</text><view class="legend bar bar--accent ml16"></view><text class="t-muted ml8">拟合</text></view>
+    <view wx:for="{{d.model.fitted}}" wx:key="title" class="mt16">
+      <view class="between"><text class="ellipsis flex1" style="font-size: 24rpx;">{{item.title}}</text><text class="t-muted">{{item.actual}} / {{item.pText}}</text></view>
+      <view class="bar-bg mt8"><view class="bar" style="width: {{item.a}}%;"></view></view>
+      <view class="bar-bg mt8"><view class="bar bar--accent" style="width: {{item.p}}%;"></view></view>
+    </view>
+  </view>
+  <view class="glass t-sub" wx:else>历史样本 {{d.sampleCount}} 条，满 8 条后自动训练预测模型。</view>
+</view>

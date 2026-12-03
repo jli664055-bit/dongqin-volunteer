@@ -1,0 +1,52 @@
+<liquid-bg />
+<view class="page">
+  <view wx:if="{{isLocal}}" class="banner">本地演示模式 · 示例数据，仅供体验</view>
+
+  <view class="glass glass--tint">
+    <view class="row">
+      <view class="emblem"><image src="/images/neu-emblem.png" mode="aspectFit" /></view>
+      <view class="ml16">
+        <view class="h1">东秦志愿通</view>
+        <view class="t-muted">东北大学秦皇岛分校 · 志愿服务一站式平台</view>
+      </view>
+    </view>
+    <view class="between mt24">
+      <view class="t-muted">正在征集 <text class="hero-num">{{openCount}}</text>　汇总活动 <text class="hero-num">{{list.length}}</text></view>
+      <view class="btn btn-sm btn-ghost" bindtap="onSubs">{{subsOnly ? '看全部' : '只看订阅'}}</view>
+    </view>
+  </view>
+
+  <input class="input" placeholder="搜索活动名称 / 地点 / 发布单位 / 来源群" placeholder-class="placeholder" value="{{keyword}}" bindinput="onInput" />
+
+  <scroll-view scroll-x class="mt24" enhanced show-scrollbar="{{false}}">
+    <view class="row" style="white-space: nowrap;">
+      <view wx:for="{{cats}}" wx:key="key" class="chip {{cat === item.key ? 'chip--on' : ''}}" data-key="{{item.key}}" bindtap="onCat">{{item.name}}</view>
+    </view>
+  </scroll-view>
+
+  <view wx:for="{{list}}" wx:key="_id" class="glass glass--tap stagger-{{index < 5 ? index + 1 : 5}}" data-id="{{item._id}}" bindtap="open">
+    <view class="between">
+      <view class="row">
+        <view class="tag tag--{{item.status.key}}">{{item.status.text}}</view>
+        <view class="tag tag--plain">{{item.categoryName}}</view>
+        <view wx:if="{{item.offCampus}}" class="tag tag--warn">校外</view>
+        <view wx:if="{{item.status.key === 'open' && item.fit === 'ok'}}" class="tag tag--fit">课表不冲突</view>
+        <view wx:elif="{{item.status.key === 'open' && item.fit === 'conflict'}}" class="tag tag--warn">与课表冲突</view>
+      </view>
+      <view wx:if="{{item.applied}}" class="t-primary" style="font-size: 24rpx;">已填意向</view>
+    </view>
+    <view class="h2 mt16">{{item.title}}</view>
+    <view class="t-sub mt8" style="font-size: 26rpx;">{{item.timeText}}</view>
+    <view class="t-muted mt8 ellipsis">{{item.location}} · {{item.org}}</view>
+    <view class="between mt16">
+      <view class="t-muted">来源：{{item.source || '直接发布'}}</view>
+      <view class="t-muted">
+        <text class="t-primary">{{item.applicants}}</text> 人意向 / {{item.capacity}} 名额<text wx:if="{{item.heatText}}" class="t-danger"> · {{item.heatText}}</text>
+      </view>
+    </view>
+    <view wx:if="{{item.status.key === 'open'}}" class="mt8 {{item.urgent ? 't-danger' : 't-muted'}}" style="font-size: 24rpx;">意向截止 {{item.deadlineText}} · {{item.left}}</view>
+  </view>
+
+  <block wx:if="{{!loaded}}"><view class="sk"></view><view class="sk"></view><view class="sk"></view></block>
+  <view wx:if="{{loaded && !list.length}}" class="empty">暂无符合条件的活动</view>
+</view>

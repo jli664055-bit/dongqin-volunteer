@@ -1,0 +1,52 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/records/records",
+    "pages/mine/mine",
+    "pages/activity/activity",
+    "pages/checkin/checkin",
+    "pages/busy/busy",
+    "pages/rules/rules",
+    "pages/welcome/welcome",
+    "pages/admin/manage/manage",
+    "pages/admin/publish/publish",
+    "pages/admin/allocate/allocate",
+    "pages/admin/dashboard/dashboard"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#E6EEFB",
+    "navigationBarTitleText": "东秦志愿通",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F1F4FA",
+    "backgroundColorTop": "#E6EEFB"
+  },
+  "tabBar": {
+    "color": "#94A3B8",
+    "selectedColor": "#2563EB",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "活动广场",
+        "iconPath": "images/tab/home.png",
+        "selectedIconPath": "images/tab/home-active.png"
+      },
+      {
+        "pagePath": "pages/records/records",
+        "text": "我的报名",
+        "iconPath": "images/tab/records.png",
+        "selectedIconPath": "images/tab/records-active.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "images/tab/mine.png",
+        "selectedIconPath": "images/tab/mine-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "我的报名",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "liquid-bg": "/components/liquid-bg/index"
+  }
+}

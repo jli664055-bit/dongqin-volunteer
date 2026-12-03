@@ -1,0 +1,100 @@
+<liquid-bg />
+<view class="page" wx:if="{{!d}}"><view class="sk sk--tall"></view><view class="sk"></view><view class="sk"></view></view>
+<view class="page page--footer" wx:if="{{d}}">
+  <view class="glass">
+    <view class="row wrap">
+      <view class="tag tag--{{d.activity.status.key}}">{{d.activity.status.text}}</view>
+      <view class="tag tag--plain">{{d.activity.categoryName}}</view>
+      <view wx:if="{{d.activity.offCampus}}" class="tag tag--warn">校外</view>
+    </view>
+    <view class="h1 mt16">{{d.activity.title}}</view>
+    <view class="well mt24">
+      <view class="between"><text class="t-sub">地点</text><text>{{d.activity.location}}</text></view>
+      <view class="between mt8"><text class="t-sub">发布单位</text><text>{{d.activity.org}}</text></view>
+      <view class="between mt8"><text class="t-sub">信息来源</text><text>{{d.activity.source || '直接发布'}}</text></view>
+      <view class="between mt8"><text class="t-sub">意向截止</text><text>{{d.activity.deadlineText}}</text></view>
+      <view class="between mt8"><text class="t-sub">当前意向</text><text>{{d.activity.applicants}} 人 / {{d.activity.capacity}} 名额</text></view>
+      <view wx:if="{{d.activity.contact}}" class="between mt8"><text class="t-sub">联系人</text><text>{{d.activity.contact}}</text></view>
+    </view>
+    <view wx:if="{{d.activity.description}}" class="t-sub mt24" style="font-size: 26rpx;">{{d.activity.description}}</view>
+  </view>
+
+  <view wx:if="{{d.myAssigns.length}}" class="glass glass--tint">
+    <view class="h2">你已被分配</view>
+    <view wx:for="{{d.myAssigns}}" wx:key="_id" class="mt16">
+      <view class="t-bold">{{item.shift.name}} · {{item.timeText}}</view>
+      <view class="t-muted">综合得分 {{item.scoreText}}{{item.fromWaitlist ? ' · 候补递补' : ''}}</view>
+      <view wx:if="{{item.partsText}}" class="t-muted">{{item.partsText}}</view>
+    </view>
+    <view class="btn btn-ghost mt24" bindtap="goRecords">去签到 / 查看记录</view>
+  </view>
+  <view wx:elif="{{d.waitlistPos}}" class="glass">
+    <view class="h2">候补第 {{d.waitlistPos}} 位</view>
+    <view wx:if="{{d.myWait}}" class="well mt16">
+      <view class="between"><text class="t-sub">你的综合得分（{{d.myWait.shiftName}}）</text><text class="t-bold">{{d.myWait.scoreText}}</text></view>
+      <view wx:if="{{d.myWait.cutoffText}}" class="between mt8"><text class="t-sub">该班次入选分数线</text><text class="t-bold">{{d.myWait.cutoffText}}</text></view>
+      <view wx:if="{{d.myWait.gapText}}" class="t-primary mt8">{{d.myWait.gapText}}</view>
+      <view class="t-muted mt8">{{d.myWait.partsText}} · 抽签号 {{d.myWait.lot}}</view>
+    </view>
+    <view class="t-muted mt16">有同学退出时，系统会按综合得分自动递补，请留意"我的报名"。</view>
+  </view>
+  <view wx:elif="{{d.myReject}}" class="glass">
+    <view class="h2">本次未分配</view>
+    <view class="t-sub mt8">原因：{{d.myReject}}。更新课表后，下次报名会重新判断。</view>
+  </view>
+
+  <view class="glass">
+    <view class="between">
+      <view class="section-title">班次</view>
+      <view wx:if="{{editing}}" class="t-muted">按意向顺序点选，最多 {{maxPrefs}} 个</view>
+    </view>
+    <view wx:if="{{!d.hasBusy}}" class="banner mt8" bindtap="goBusy">还没填课表，系统无法判断时间冲突。点此填写 ›</view>
+    <view wx:for="{{d.shifts}}" wx:key="id" class="well mt16 shift {{rankOf[item.id] ? 'shift--on' : ''}}" data-id="{{item.id}}" bindtap="toggle">
+      <view class="between">
+        <view class="flex1">
+          <view class="t-bold">{{item.name}} <text class="t-muted">· {{item.hours}} 小时</text></view>
+          <view class="t-sub mt8" style="font-size: 26rpx;">{{item.timeText}}</view>
+        </view>
+        <view class="rank">{{rankOf[item.id] || ''}}</view>
+      </view>
+      <view class="row mt16">
+        <view class="tag tag--plain">名额 {{item.capacity}}</view>
+        <view class="tag tag--plain">意向 {{item.wants}}</view>
+        <view wx:if="{{d.hasBusy && item.coverage < 0.5}}" class="tag tag--ongoing">课表冲突</view>
+        <view wx:elif="{{d.hasBusy && item.coverage < 1}}" class="tag tag--warn">空闲 {{item.coverageText}}</view>
+        <view wx:elif="{{d.hasBusy}}" class="tag tag--open">时间合适</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="glass">
+    <view class="section-title">不拼手速：分配规则</view>
+    <view class="t-sub" style="font-size: 26rpx;">截止前提交的意向一律平等，与提交先后无关。截止后系统按 AHP 综合评分求解最优分配，得分相同时按公开的抽签号决定：</view>
+    <view class="row wrap mt16">
+      <view wx:for="{{weightsText}}" wx:key="name" class="tag">{{item.name}} {{item.w}}</view>
+    </view>
+    <view class="link mt16" style="font-size: 26rpx;" bindtap="goRules">查看完整规则与计算方法 ›</view>
+  </view>
+</view>
+
+<view class="footer" wx:if="{{d}}">
+  <block wx:if="{{d.activity.status.key === 'open'}}">
+    <view wx:if="{{editing}}" class="btn-row">
+      <view wx:if="{{d.myApp}}" class="btn btn-ghost" bindtap="load">取消修改</view>
+      <view class="btn {{prefs.length ? 'btn-primary' : 'btn-disabled'}}" bindtap="submit">{{d.myApp ? '保存意向' : '提交意向'}}（{{prefs.length}}/{{maxPrefs}}）</view>
+    </view>
+    <view wx:else class="btn-row">
+      <view class="btn btn-danger" bindtap="cancel">撤回意向</view>
+      <view class="btn btn-primary" bindtap="edit">修改志愿顺序</view>
+    </view>
+  </block>
+  <view wx:elif="{{d.activity.status.key === 'allocated' && (d.myAssigns.length || d.waitlistPos)}}" class="btn btn-danger" bindtap="cancel">{{d.myAssigns.length ? '无法参加，退出并让候补递补' : '退出候补'}}</view>
+  <block wx:elif="{{d.activity.status.key === 'pending'}}">
+    <view wx:if="{{d.myApp}}" class="btn-row">
+      <view class="btn btn-danger" bindtap="cancel">撤回意向</view>
+      <view class="btn btn-disabled">等待分配结果</view>
+    </view>
+    <view wx:else class="btn btn-disabled">意向已截止</view>
+  </block>
+  <view wx:else class="btn btn-disabled">{{d.activity.status.text}}</view>
+</view>

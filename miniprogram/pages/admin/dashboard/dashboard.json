@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "数据看板",
+  "usingComponents": {
+    "liquid-bg": "/components/liquid-bg/index"
+  }
+}

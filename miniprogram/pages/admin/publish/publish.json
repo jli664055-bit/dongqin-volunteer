@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "录入活动",
+  "usingComponents": {
+    "liquid-bg": "/components/liquid-bg/index"
+  }
+}
